@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Важный вопрос &#128140;</title>
+<style>
+  body { margin: 0; height: 100vh; background: #13091f; color: #fff; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; text-align: center; user-select: none; }
+  h2 { color: #ffb3c1; font-size: 1.2rem; margin: 0 15px 10px; z-index: 2; }
+  h1 { font-size: 1.7rem; margin: 0 15px 40px; z-index: 2; }
+  .btns { display: flex; gap: 25px; z-index: 2; }
+  button { font-family: inherit; font-size: 1.1rem; font-weight: bold; padding: 14px 26px; border: none; border-radius: 12px; cursor: pointer; transition: 0.15s; }
+  #yes { background: #ff4d6d; color: #fff; box-shadow: 0 0 20px rgba(255,77,109,0.5); }
+  #no { background: #2b1942; color: #c77dff; position: relative; }
+  #hint { margin-top: 35px; color: #a480cf; font-size: 0.95rem; z-index: 2; min-height: 22px; }
+  .heart { position: absolute; color: #ff4d6d; pointer-events: none; animation: floatUp linear infinite; opacity: 0.7; }
+  @keyframes floatUp { from { transform: translateY(105vh); } to { transform: translateY(-10vh); } }
+</style>
+</head>
+<body>
+  <h2 id="sub">Алина, есть один очень важный вопрос...</h2>
+  <h1 id="main">Пойдешь ли ты завтра гулять? &#10024;</h1>
+  <div class="btns">
+    <button id="yes" onclick="accept()">Да, с радостью! &#10084;&#65039;</button>
+    <button id="no" onmouseover="runAway()" ontouchstart="runAway()">Нет &#128584;</button>
+  </div>
+  <div id="hint">Выбери правильный вариант ответа &#128071;</div>
+
+<script>
+  const phrases = [
+    "Ой, промахнулась! &#128540;",
+    "Эта кнопка не работает &#128521;",
+    "Нажми соседнюю &#128073;",
+    "Система отклоняет отказ &#10084;&#65039;",
+    "Не так быстро! &#10024;"
+  ];
+  for (let i = 0; i < 28; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "&#9829;";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (16 + Math.random() * 20) + "px";
+    h.style.animationDuration = (4 + Math.random() * 5) + "s";
+    h.style.animationDelay = (-Math.random() * 5) + "s";
+    document.body.appendChild(h);
+  }
+  function runAway() {
+    const btn = document.getElementById("no");
+    btn.style.position = "fixed";
+    btn.style.left = Math.random() * (window.innerWidth - 130) + "px";
+    btn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+    document.getElementById("hint").innerHTML = phrases[Math.floor(Math.random() * phrases.length)];
+  }
+  function accept() {
+    document.getElementById("sub").innerHTML = "УРА! РЕШЕНИЕ ПРИНЯТО &#127881;";
+    document.getElementById("sub").style.color = "#80ed99";
+    document.getElementById("main").innerHTML = "Договорились! До встречи завтра &#10084;&#65039;";
+    document.getElementById("main").style.color = "#ffd166";
+    document.querySelector(".btns").style.display = "none";
+    document.getElementById("hint").innerHTML = "Сделай скриншот и отправь мне &#128521;";
+  }
+</script>
+</body>
+</html>
